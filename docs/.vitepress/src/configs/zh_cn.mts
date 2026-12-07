@@ -234,8 +234,26 @@ function sidebarOpenapi(): DefaultTheme.SidebarItem[] {
   // return []
   return [
     {
-      text: 'OpenAPI v1',
+      text: 'OpenAPI v2',
       collapsed: false,
+      items: [
+        { text: '全局说明', link: '/zh_cn/openapi/v2/' },
+        { text: '接口索引', link: '/zh_cn/openapi/v2/apis' },
+        { text: '错误码说明', link: '/zh_cn/openapi/v2/error_code' },
+        {
+          text: '接口',
+          items: [
+            { text: '图标卡片', link: '/zh_cn/openapi/v2/apis_item_card' },
+            { text: '图标卡片分组', link: '/zh_cn/openapi/v2/apis_item_card_group' },
+            { text: '图库', link: '/zh_cn/openapi/v2/apis_gallery' },
+            { text: '其他', link: '/zh_cn/openapi/v2/other' },
+          ]
+        },
+      ]
+    },
+    {
+      text: 'OpenAPI v1',
+      collapsed: true,
       items: [
         { text: '全局说明', link: '/zh_cn/openapi/v1/' },
         { text: '错误码说明', link: '/zh_cn/openapi/v1/error_code' },
