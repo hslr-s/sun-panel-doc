@@ -4,7 +4,74 @@ outline: [1,2]
 
 # 图库 {#gallery}
 
-两个上传接口都使用 `multipart/form-data`，文件表单字段名为 `file`，可上传图片或视频。上传成功后返回可直接用于卡片图标、壁纸或视频卡片的 `fileUrl`。
+图库接口支持按文件名关键字模糊查询，以及上传图片或视频。查询通过 `scope` 区分当前账号的私人图库和实例公共图库；上传成功后返回可直接用于卡片图标、壁纸或视频卡片的 `fileUrl`。
+
+## 查询图库文件 {#query-gallery-files}
+
+按文件名关键字模糊查询。`scope=private` 查询当前 token 对应账号的私人图库，`scope=public` 查询实例公共图库。关键字中的 `%` 和 `_` 按普通字符处理。
+
+```http
+GET /openapi/v2/gallery?scope=private&keyword=wallpaper&type=1&page=1&pageSize=20
+Authorization: Bearer <token>
+```
+
+### 查询参数 {#query-gallery-files-params}
+
+参数名 | 示例值 | 必填 | 说明
+--- | --- | --- | ---
+`scope` | `private` | 是 | `private` 当前账号私人图库；`public` 实例公共图库
+`keyword` | `wallpaper` | 是 | 文件名模糊关键字，长度为 `1`–`100` 个字符；`%` 和 `_` 按普通字符处理，匹配不区分 ASCII 大小写
+`type` | `1` | 否 | 文件分类：`0` 全部、`1` 壁纸、`2` 图标；默认 `0`
+`page` | `1` | 否 | 页码，取值范围 `1`–`1000000`；默认 `1`
+`pageSize` | `20` | 否 | 每页条数，取值范围 `1`–`100`；默认 `20`
+
+::: details curl 示例
+
+```bash
+curl -G 'https://你的域名/openapi/v2/gallery' \
+  -H 'Authorization: Bearer ieyqw0x9nngzukrrmivx84hj7l2xkr1t' \
+  --data-urlencode 'scope=private' \
+  --data-urlencode 'keyword=wallpaper' \
+  --data-urlencode 'type=1' \
+  --data-urlencode 'page=1' \
+  --data-urlencode 'pageSize=20'
+```
+
+:::
+
+### 成功响应 {#query-gallery-files-response}
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+Request-Id: 01J8Z9K2M3N4P5Q6R7S8T9V0W1
+```
+
+```json
+{
+  "items": [
+    {
+      "id": 41,
+      "fileName": "blue-wallpaper.png",
+      "fileUrl": "/uploads/2026/12/9/a1b2c3d4.png",
+      "type": 1
+    }
+  ],
+  "total": 1,
+  "page": 1,
+  "pageSize": 20
+}
+```
+
+结果按创建时间倒序，时间相同时按 `id` 倒序。`fileUrl` 为相对路径，可直接用于卡片图标、壁纸或视频地址。
+
+### 错误响应 {#query-gallery-files-errors}
+
+Reason | HTTP 状态码 | 说明
+--- | --- | ---
+`INVALID_ARGUMENT` | `400` | `scope`、`keyword`、`type`、`page` 或 `pageSize` 不合法
+`UNAUTHENTICATED` | `401` | Authorization 头缺失或格式错误，或 token 无效/已刷新
+`INTERNAL_ERROR` | `500` | 服务端查询图库失败
 
 ## 上传通用说明 {#upload-common}
 

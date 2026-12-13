@@ -29,10 +29,11 @@ OpenAPI V2 的全部接口如下。通用请求约定见 [全局说明](./index.
 
 方法 | 接口 | 路径 | 文档
 --- | --- | --- | ---
+`GET` | 查询图库文件 | `/openapi/v2/gallery?scope=private&keyword={keyword}`（`scope=public` 查询公共图库） | [查看详情](./apis_gallery.md#query-gallery-files)
 `POST` | 上传图库文件 | `/openapi/v2/gallery/uploads` | [查看详情](./apis_gallery.md#upload-gallery-file)
 `POST` | 上传公共图库文件 | `/openapi/v2/publicGallery/uploads` | [查看详情](./apis_gallery.md#upload-public-gallery-file)
 
-> 公共图库上传需要实例 PRO 授权，且 token 对应账号必须是管理员角色。
+> 公共图库文件查询使用有效 token 即可；公共图库上传需要实例 PRO 授权，且 token 对应账号必须是管理员角色。
 
 ## 备份 {#backup-apis}
 
@@ -47,3 +48,4 @@ OpenAPI V2 的全部接口如下。通用请求约定见 [全局说明](./index.
 方法 | 接口 | 路径 | 文档
 --- | --- | --- | ---
 `GET` | 获取版本号 | `/openapi/v2/version` | [查看详情](./other.md#get-version)
+`GET` | 查询 Pro 授权 | `/openapi/v2/proAuth` | [查看详情](./other.md#get-pro-auth)

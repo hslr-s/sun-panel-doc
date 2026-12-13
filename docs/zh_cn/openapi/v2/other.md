@@ -38,6 +38,40 @@ Reason | HTTP 状态码 | 说明
 --- | --- | ---
 `UNAUTHENTICATED` | `401` | Authorization 头缺失或格式错误，或 token 无效/已刷新
 
+## 查询 Pro 授权 {#get-pro-auth}
+
+查询当前实例是否拥有有效的 Pro 授权。该接口不需要请求参数，响应不包含到期时间。
+
+```http
+GET /openapi/v2/proAuth
+```
+
+### 成功响应 {#get-pro-auth-response}
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+Request-Id: 01J8Z9K2M3N4P5Q6R7S8T9V0W1
+```
+
+响应体是 JSON 对象，唯一字段 `hasPro` 为 Boolean：`true` 表示 Pro 授权有效，`false` 表示未授权或已过期。
+
+参数名 | 示例值 | 说明
+--- | --- | ---
+`hasPro` | `true` | Boolean，实例是否拥有有效的 Pro 授权
+
+```json
+{
+  "hasPro": true
+}
+```
+
+### 错误响应 {#get-pro-auth-errors}
+
+Reason | HTTP 状态码 | 说明
+--- | --- | ---
+`UNAUTHENTICATED` | `401` | Authorization 头缺失或格式错误，或 token 无效/已刷新
+
 ## 导出备份  <Badge type="danger" text="管理角色" /> <Badge type="warning" text="PRO" /> {#export-backup}
 
 导出完整备份包。Token 对应账号必须是 `管理` 角色。

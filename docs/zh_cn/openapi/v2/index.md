@@ -8,7 +8,7 @@ outline: [2,3]
 > 从 `v2.0.3` 开始支持。
 > 
 > OpenAPI V2 是独立的新一代 API。
-> 主要覆盖独立账号下可用的项目能力，明确标注需要 `管理` 角色的接口除外。卡片、分组和私人图库接口以当前 token 对应的账号为数据边界；公共图库与备份为实例级接口，另需 PRO 和管理角色。
+> 主要覆盖独立账号下可用的项目能力，明确标注需要 `管理` 角色的接口除外。卡片、分组和私人图库接口以当前 token 对应的账号为数据边界；公共图库文件对所有账号可见，但公共图库上传与备份为实例级接口，另需 PRO 和管理角色。
 >
 > **部分接口在非 Pro 授权状态下调用受时间次数限制，具体可以在各接口文档中找到对应的具体受限说明**。
 
@@ -137,14 +137,16 @@ Request-Id: 01J8Z9K2M3N4P5Q6R7S8T9V0W1
 分组 | `GET` | 查询分组内卡片 | `/openapi/v2/itemCardGroups/itemCards?id={id}`
 分组 | `POST` | 创建分组 | `/openapi/v2/itemCardGroups`
 分组 | `POST` | 更新分组 | `/openapi/v2/itemCardGroups:update`
+图库 | `GET` | 查询图库文件 | `/openapi/v2/gallery?scope=private&keyword={keyword}`（`scope=public` 查询公共图库）
 图库 | `POST` | 上传图库文件 | `/openapi/v2/gallery/uploads`
 图库 | `POST` | 上传公共图库文件 | `/openapi/v2/publicGallery/uploads`
 备份 | `POST` | 导出备份 | `/openapi/v2/backup:export`
 其他 | `GET` | 获取版本号 | `/openapi/v2/version`
+其他 | `GET` | 查询 Pro 授权 | `/openapi/v2/proAuth`
 
-> 查询接口使用 `id` 或 `onlyName` 查询参数定位；更新接口在请求体中使用 `id` 或 `onlyName` 定位。两者二选一，同时提供时返回 `400 INVALID_ARGUMENT`。所有查询和修改都限定在 token 对应账号内，非本人资源返回 `404 NOT_FOUND`。
+> 卡片与分组查询接口使用 `id` 或 `onlyName` 定位；更新接口在请求体中使用 `id` 或 `onlyName` 定位。两者二选一，同时提供时返回 `400 INVALID_ARGUMENT`。卡片、分组和私人图库的查询与修改限定在 token 对应账号内，非本人资源返回 `404 NOT_FOUND`；图库查询通过 `scope=private|public` 选择图库范围。
 
-> 公共图库上传和导出备份需要实例 PRO 授权，且 token 对应账号必须是管理员角色。
+> 公共图库文件查询使用有效 token 即可；公共图库上传和导出备份需要实例 PRO 授权，且 token 对应账号必须是管理员角色。
 
 ## 与 V1 的关系 {#v1-relation}
 
