@@ -23,7 +23,7 @@ OpenAPI V2 的错误响应遵循 RFC 9457 `Problem Details` 风格。`Content-Ty
 字段 | 类型 | 说明
 --- | --- | ---
 `field` | String | 出错字段名，例如 `url`、`items[0].title`
-`reason` | String | 字段级错误标识，例如 `REQUIRED`、`INVALID_FORMAT`
+`reason` | String | 字段级错误标识，例如 `REQUIRED`、`INVALID`
 `detail` | String | 面向人的字段错误说明
 
 ## 错误响应示例 {#error-response-example}
@@ -50,8 +50,8 @@ Request-Id: 01J8Z9K2M3N4P5Q6R7S8T9V0W1
     },
     {
       "field": "cardSize",
-      "reason": "OUT_OF_RANGE",
-      "detail": "cardSize must be one of 1, 2, 3, 4, 5, 6, 20."
+      "reason": "INVALID",
+      "detail": "cardSize must be one of 1x1, 1x2 or 2x2."
     }
   ]
 }
@@ -73,7 +73,7 @@ Request-Id: 01J8Z9K2M3N4P5Q6R7S8T9V0W1
 - `METHOD_NOT_ALLOWED` · `405`：`:update`、`:batchUpdate`、`:resolve`、`:export` 等冒号动作接口收到非 `POST` 请求时返回，响应包含 `Allow: POST`。其他路径方法不匹配返回 `404 NOT_FOUND`。不要重试。
 - `INVALID_SITE_URL` · `400`：地址不是合法的 http/https URL。不要重试。
 - `NOT_FOUND` · `404`：卡片、分组或资源不存在，或不属于当前账号。不要重试。
-- `ALREADY_EXISTS` · `409`：`onlyName` 已存在。不要重试。
+- `ALREADY_EXISTS` · `409`：`onlyName` 已存在，或添加搜索引擎时 `key` 与当前账号已有引擎重复。不要重试。
 - `VALIDATION_FAILED` · `422`：字段语义校验失败，详见 `violations`。不要重试。
 - `UNSUPPORTED_FILE_FORMAT` · `422`：上传文件扩展名不受支持。不要重试。
 

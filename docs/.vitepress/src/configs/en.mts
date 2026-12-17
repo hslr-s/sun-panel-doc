@@ -71,6 +71,7 @@ function sidebarRoot(): DefaultTheme.SidebarItem[] {
         { text: 'Browser Extension', link: '/browser_extension' },
         { text: 'Compile and Run', link: '/usage/compile' },
         { text: 'Reset Password', link: '/usage/reset_password' },
+        { text: 'Import Share via CLI <span class="VPBadge tip small">v2.0.3+</span>', link: '/usage/import_share_zip' },
         { text: 'Public visit (visitor mode)', link: '/usage/public_visit' },
         { text: 'Custom footer', link: '/usage/custom_footer' },
         { text: 'Migration, backup', link: '/zh_cn/usage/backup' },

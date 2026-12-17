@@ -111,6 +111,7 @@ function sidebarRoot(): DefaultTheme.SidebarItem[] {
         { text: '1Panel部署', link: '/zh_cn/deploy/1panel' },
         { text: '编译运行', link: '/zh_cn/usage/compile' },
         { text: '重置密码', link: '/zh_cn/usage/reset_password' },
+        { text: '命令行导入分享包 <span class="VPBadge tip small">v2.0.3+</span>', link: '/zh_cn/usage/import_share_zip' },
         { text: '公开访问（访客模式）', link: '/zh_cn/usage/public_visit' },
         { text: '自定义页脚', link: '/zh_cn/usage/custom_footer' },
         { text: '迁移、备份', link: '/zh_cn/usage/backup' },
@@ -245,6 +246,7 @@ function sidebarOpenapi(): DefaultTheme.SidebarItem[] {
           items: [
             { text: '图标卡片', link: '/zh_cn/openapi/v2/apis_item_card' },
             { text: '图标卡片分组', link: '/zh_cn/openapi/v2/apis_item_card_group' },
+            { text: '搜索引擎', link: '/zh_cn/openapi/v2/apis_search_engine' },
             { text: '图库', link: '/zh_cn/openapi/v2/apis_gallery' },
             { text: '其他', link: '/zh_cn/openapi/v2/other' },
           ]

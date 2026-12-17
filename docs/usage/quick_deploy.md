@@ -17,6 +17,12 @@ Password: **12345678**
 | -config-path| Create or reset the configuration file (default "./conf")|
 | -password-reset | Reset the password of the first admin account |
 
+New in `v2.0.3+`:
+
+| Parameter | Description |
+|---|---|
+| -import-share | Import groups and cards from a share config zip into the first administrator account. See [Import Share via CLI](./import_share_zip) |
+
 :::
 
 ::: details Click here to view versions `v1.3.0` and earlier

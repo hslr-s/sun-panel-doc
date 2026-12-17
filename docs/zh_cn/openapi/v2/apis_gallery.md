@@ -11,7 +11,7 @@ outline: [1,2]
 按文件名关键字模糊查询。`scope=private` 查询当前 token 对应账号的私人图库，`scope=public` 查询实例公共图库。关键字中的 `%` 和 `_` 按普通字符处理。
 
 ```http
-GET /openapi/v2/gallery?scope=private&keyword=wallpaper&type=1&page=1&pageSize=20
+GET /openapi/v2/gallery?scope=private&keyword=wallpaper&type=wallpaper&page=1&pageSize=20
 Authorization: Bearer <token>
 ```
 
@@ -21,7 +21,7 @@ Authorization: Bearer <token>
 --- | --- | --- | ---
 `scope` | `private` | 是 | `private` 当前账号私人图库；`public` 实例公共图库
 `keyword` | `wallpaper` | 是 | 文件名模糊关键字，长度为 `1`–`100` 个字符；`%` 和 `_` 按普通字符处理，匹配不区分 ASCII 大小写
-`type` | `1` | 否 | 文件分类：`0` 全部、`1` 壁纸、`2` 图标；默认 `0`
+`type` | `wallpaper` | 否 | 文件分类：`all` 全部、`wallpaper` 壁纸、`cardIcon` 图标；默认 `all`
 `page` | `1` | 否 | 页码，取值范围 `1`–`1000000`；默认 `1`
 `pageSize` | `20` | 否 | 每页条数，取值范围 `1`–`100`；默认 `20`
 
@@ -32,7 +32,7 @@ curl -G 'https://你的域名/openapi/v2/gallery' \
   -H 'Authorization: Bearer ieyqw0x9nngzukrrmivx84hj7l2xkr1t' \
   --data-urlencode 'scope=private' \
   --data-urlencode 'keyword=wallpaper' \
-  --data-urlencode 'type=1' \
+  --data-urlencode 'type=wallpaper' \
   --data-urlencode 'page=1' \
   --data-urlencode 'pageSize=20'
 ```
@@ -54,7 +54,7 @@ Request-Id: 01J8Z9K2M3N4P5Q6R7S8T9V0W1
       "id": 41,
       "fileName": "blue-wallpaper.png",
       "fileUrl": "/uploads/2026/12/9/a1b2c3d4.png",
-      "type": 1
+      "type": "wallpaper"
     }
   ],
   "total": 1,
@@ -78,7 +78,7 @@ Reason | HTTP 状态码 | 说明
 表单字段 | 示例值 | 必填 | 说明
 --- | --- | --- | ---
 `file` | - | 是 | 上传的文件
-`type` | `2` | 否 | 文件分类：`0` 未知、`1` 壁纸、`2` 图标。不传时按 `0` 处理；其他值返回 `422 VALIDATION_FAILED`
+`type` | `cardIcon` | 否 | 文件分类：`unknown` 未知、`wallpaper` 壁纸、`cardIcon` 图标。不传时按 `unknown` 处理；其他值返回 `422 VALIDATION_FAILED`
 
 支持的扩展名：`.png`、`.jpg`、`.gif`、`.jpeg`、`.webp`、`.svg`、`.ico`、`.avif`、`.heic`、`.mp4`、`.webm`、`.ogg`。
 
@@ -101,7 +101,7 @@ Authorization: Bearer <token>
 ```bash
 curl -X POST 'https://你的域名/openapi/v2/gallery/uploads' \
   -H 'Authorization: Bearer ieyqw0x9nngzukrrmivx84hj7l2xkr1t' \
-  -F 'type=2' \
+  -F 'type=cardIcon' \
   -F 'file=@/path/to/icon.png'
 ```
 
@@ -128,7 +128,7 @@ Reason | HTTP 状态码 | 说明
 --- | --- | ---
 `UNAUTHENTICATED` | `401` | Authorization 头缺失或格式错误，或 token 无效/已刷新
 `UNSUPPORTED_FILE_FORMAT` | `422` | 文件扩展名不受支持
-`VALIDATION_FAILED` | `422` | `file` 缺失，或 `type` 不是 `0`、`1`、`2`
+`VALIDATION_FAILED` | `422` | `file` 缺失，或 `type` 不是 `unknown`、`wallpaper`、`cardIcon`
 `GALLERY_UPLOAD_RATE_LIMIT_NON_PRO` | `429` | 实例 PRO 授权未生效时，每账号每 30 分钟超过 10 次
 `UPLOAD_FAILED` | `500` | 服务端保存文件失败
 
@@ -170,7 +170,7 @@ Authorization: Bearer <token>
 ```bash
 curl -X POST 'https://你的域名/openapi/v2/publicGallery/uploads' \
   -H 'Authorization: Bearer ieyqw0x9nngzukrrmivx84hj7l2xkr1t' \
-  -F 'type=2' \
+  -F 'type=cardIcon' \
   -F 'file=@/path/to/icon.svg'
 ```
 
@@ -199,5 +199,5 @@ Reason | HTTP 状态码 | 说明
 `PERMISSION_DENIED` | `403` | token 对应账号不是管理员角色
 `PRO_LICENSE_REQUIRED` | `403` | 实例 PRO 授权未开通或已过期
 `UNSUPPORTED_FILE_FORMAT` | `422` | 文件扩展名不受支持
-`VALIDATION_FAILED` | `422` | `file` 缺失，或 `type` 不是 `0`、`1`、`2`
+`VALIDATION_FAILED` | `422` | `file` 缺失，或 `type` 不是 `unknown`、`wallpaper`、`cardIcon`
 `UPLOAD_FAILED` | `500` | 服务端保存文件失败

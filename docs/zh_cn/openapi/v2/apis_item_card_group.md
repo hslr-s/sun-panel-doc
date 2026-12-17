@@ -168,10 +168,10 @@ Request-Id: 01J8Z9K2M3N4P5Q6R7S8T9V0W1
     "title": "Baidu",
     "url": "https://www.baidu.com",
     "icon": {
-      "type": 2,
+      "type": "imageUrl",
       "src": "/uploads/2026/12/5/favicon.ico"
     },
-    "cardSize": 4,
+    "cardSize": "2x2",
     "showTitle": true,
     "itemCardGroupId": 45
   }

@@ -25,6 +25,14 @@ OpenAPI V2 的全部接口如下。通用请求约定见 [全局说明](./index.
 
 > 实例 PRO 授权未生效时，查询分组内卡片按 token 对应账号限流，每 30 分钟最多 10 次。
 
+## 搜索引擎相关 {#search-engine-apis}
+
+方法 | 接口 | 路径 | 文档
+--- | --- | --- | ---
+`POST` | 添加搜索引擎 | `/openapi/v2/searchEngines` | [查看详情](./apis_search_engine.md#add-search-engine)
+
+> 新增项写入 token 对应账号的搜索框模块配置，内置 Google/Bing 始终保留。非 PRO 实例最多 4 个搜索引擎。
+
 ## 图库相关 {#gallery-apis}
 
 方法 | 接口 | 路径 | 文档
@@ -47,5 +55,6 @@ OpenAPI V2 的全部接口如下。通用请求约定见 [全局说明](./index.
 
 方法 | 接口 | 路径 | 文档
 --- | --- | --- | ---
+`GET` | 获取当前用户 | `/openapi/v2/me` | [查看详情](./other.md#get-current-user)
 `GET` | 获取版本号 | `/openapi/v2/version` | [查看详情](./other.md#get-version)
 `GET` | 查询 Pro 授权 | `/openapi/v2/proAuth` | [查看详情](./other.md#get-pro-auth)

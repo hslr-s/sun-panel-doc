@@ -4,6 +4,43 @@ outline: [1,2]
 
 # 其他接口 {#other}
 
+## 获取当前用户 {#get-current-user}
+
+查询当前 OpenAPI token 对应账号的基本信息。该接口不需要请求参数，可用于确认 token 所属账号和角色。
+
+```http
+GET /openapi/v2/me
+Authorization: Bearer <token>
+```
+
+### 成功响应 {#get-current-user-response}
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+Request-Id: 01J8Z9K2M3N4P5Q6R7S8T9V0W1
+```
+
+参数名 | 示例值 | 说明
+--- | --- | ---
+`id` | `1` | 当前账号 ID
+`role` | `admin` | 角色枚举：`admin` 管理员、`user` 普通用户、`unknown` 未知角色（内部值无法识别时返回）
+
+```json
+{
+  "id": 1,
+  "role": "admin"
+}
+```
+
+响应不包含 `username`、`password`、`token`、`mail`、`referralCode`、`headImage`、`name` 或 `nickname`。
+
+### 错误响应 {#get-current-user-errors}
+
+Reason | HTTP 状态码 | 说明
+--- | --- | ---
+`UNAUTHENTICATED` | `401` | Authorization 头缺失或格式错误，或 token 无效/已刷新
+
 ## 获取版本号 {#get-version}
 
 一般用于连接测试。该接口不需要请求参数。

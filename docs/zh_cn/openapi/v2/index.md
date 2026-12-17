@@ -137,10 +137,12 @@ Request-Id: 01J8Z9K2M3N4P5Q6R7S8T9V0W1
 分组 | `GET` | 查询分组内卡片 | `/openapi/v2/itemCardGroups/itemCards?id={id}`
 分组 | `POST` | 创建分组 | `/openapi/v2/itemCardGroups`
 分组 | `POST` | 更新分组 | `/openapi/v2/itemCardGroups:update`
+搜索引擎 | `POST` | 添加搜索引擎 | `/openapi/v2/searchEngines`
 图库 | `GET` | 查询图库文件 | `/openapi/v2/gallery?scope=private&keyword={keyword}`（`scope=public` 查询公共图库）
 图库 | `POST` | 上传图库文件 | `/openapi/v2/gallery/uploads`
 图库 | `POST` | 上传公共图库文件 | `/openapi/v2/publicGallery/uploads`
 备份 | `POST` | 导出备份 | `/openapi/v2/backup:export`
+其他 | `GET` | 获取当前用户 | `/openapi/v2/me`
 其他 | `GET` | 获取版本号 | `/openapi/v2/version`
 其他 | `GET` | 查询 Pro 授权 | `/openapi/v2/proAuth`
 

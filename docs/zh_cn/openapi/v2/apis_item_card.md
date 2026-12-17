@@ -14,38 +14,38 @@ outline: [1,2]
 
 取值 | 含义
 --- | ---
-`1` | 1x1（默认）
-`2` | 1x2
-`3` | 2x1
-`4` | 2x2
-`5` | 2x4
-`6` | 4x4
-`20` | 1xfull（整行）
+`1x1` | 1x1（默认）
+`1x2` | 1x2
+`2x2` | 2x2
+
+::: info
+本接口操作的是普通卡片，只支持上述三种尺寸。容器卡片和微应用卡片支持的其他尺寸不适用于本接口。
+:::
 
 ### 打开方式 openMethod {#open-method}
 
 取值 | 含义
 --- | ---
-`1` | 当前标签页打开（默认值）
-`2` | 新标签页打开
-`3` | 浮层弹窗打开
+`currentTab` | 当前标签页打开（默认值）
+`newTab` | 新标签页打开
+`modal` | 浮层弹窗打开
 
 ### 图标信息 icon {#icon}
 
 属性名 | 示例值 | 类型 | 说明
 --- | --- | --- | ---
-`type` | `2` | Int | 图标类型：`1` 文字、`2` 图片地址、`3` 在线图标名
-`src` | `https://xxx.cc/favicon.ico` | String | `type=2` 时为图片 URL；`type=1`、`type=3` 时可为空
-`text` | `-` | String | `type=1` 时显示的文字；`type=3` 时为在线图标名（如 `mdi:home`）
+`type` | `imageUrl` | String | 图标类型：`text` 文字、`imageUrl` 图片地址、`onlineIcon` 在线图标名
+`src` | `https://xxx.cc/favicon.ico` | String | `type=imageUrl` 时为图片 URL；`type=text`、`type=onlineIcon` 时可为空
+`text` | `-` | String | `type=text` 时显示的文字；`type=onlineIcon` 时为在线图标名（如 `mdi:home`）
 `svgShrink` | `false` | Boolean | SVG 图标是否缩小显示。`true` 按 `0.7` 缩放渲染，`false` 保持原始大小，默认 `false`
 
-> 兼容写法：仍可传 `iconUrl`（字符串），等价于 `icon: { "type": 2, "src": iconUrl }`。同时传入时优先使用 `icon`。
+> 兼容写法：仍可传 `iconUrl`（字符串），等价于 `icon: { "type": "imageUrl", "src": iconUrl }`。同时传入时优先使用 `icon`。
 
-> `type=3` 的在线图标名放在 `text`，`src` 留空；图标名参考 Iconify 命名，如：
+> `type=onlineIcon` 的在线图标名放在 `text`，`src` 留空；图标名参考 Iconify 命名，如：
 
 ```json
 {
-  "type": 3,
+  "type": "onlineIcon",
   "src": "",
   "text": "mdi:home"
 }
@@ -55,7 +55,7 @@ outline: [1,2]
 
 ```json
 {
-  "type": 2,
+  "type": "imageUrl",
   "src": "https://xxx.cc/favicon.ico",
   "text": "",
   "svgShrink": false
@@ -93,7 +93,7 @@ outline: [1,2]
 
 > 取值约束：
 > - 布尔字段（`showTitle`、`showDescription`、`icon.svgShrink`）必须是 JSON 布尔值 `true` / `false`，不接受 `0` / `1` 或字符串。
-> - `cardSize`、`openMethod`、`icon.type` 使用上文列出的取值；`icon.type` 传 `0` 或不传时按 `2` 处理。
+> - `cardSize`、`openMethod`、`icon.type` 使用上文列出的字符串枚举；`icon.type` 不传时按 `imageUrl` 处理。
 > - `title` 最多 50 个字符，`description` 最多 1000 个字符，`onlyName` 最多 200 个字符。
 >
 > 取值或长度不符合约束时返回 `422 VALIDATION_FAILED`；布尔字段传了非布尔值按请求体格式错误返回 `400 INVALID_ARGUMENT`。
@@ -132,7 +132,7 @@ Request-Id: 01J8Z9K2M3N4P5Q6R7S8T9V0W1
   "id": 123,
   "onlyName": "test_baidu",
   "icon": {
-    "type": 2,
+    "type": "imageUrl",
     "src": "/uploads/2026/12/5/favicon.ico",
     "text": "",
     "svgShrink": false
@@ -142,11 +142,11 @@ Request-Id: 01J8Z9K2M3N4P5Q6R7S8T9V0W1
   "url": "https://www.baidu.com",
   "lanUrl": "",
   "description": "",
-  "cardSize": 4,
+  "cardSize": "2x2",
   "showTitle": true,
   "showDescription": false,
   "background": "#2a2a2a6b",
-  "openMethod": 1,
+  "openMethod": "currentTab",
   "textColor": "",
   "customUrls": [],
   "remarks": "个人备注",
@@ -204,11 +204,11 @@ Content-Type: application/json
 `url` | `https://www.baidu.com` | 是 | 地址
 `lanUrl` | - | 否 | 内网地址
 `description` | - | 否 | 描述信息
-`cardSize` | `4` | 否 | 卡片尺寸，默认 `1`
+`cardSize` | `2x2` | 否 | 卡片尺寸，默认 `1x1`
 `showTitle` | `true` | 否 | 是否显示标题
 `showDescription` | `false` | 否 | 是否显示描述信息，默认 `false`
 `background` | `#2a2a2a6b` | 否 | 卡片背景颜色
-`openMethod` | `1` | 否 | 打开方式，默认 `1`
+`openMethod` | `currentTab` | 否 | 打开方式，默认 `currentTab`
 `textColor` | `#FFFFFF` | 否 | 文字颜色
 `customUrls` | - | 否 | 自定义地址列表
 `remarks` | - | 否 | 备注信息
@@ -220,18 +220,18 @@ Content-Type: application/json
 {
   "onlyName": "test_baidu",
   "icon": {
-    "type": 2,
+    "type": "imageUrl",
     "src": "https://xxx.cc/favicon.ico",
     "text": "",
     "svgShrink": false
   },
   "title": "Baidu",
   "url": "https://www.baidu.com",
-  "cardSize": 4,
+  "cardSize": "2x2",
   "showTitle": true,
   "showDescription": false,
   "background": "#2a2a2a6b",
-  "openMethod": 1,
+  "openMethod": "currentTab",
   "textColor": "",
   "customUrls": [
     { "name": "备用地址", "url": "https://www.baidu.com/app" }
@@ -292,11 +292,11 @@ Content-Type: application/json
 {
   "id": 123,
   "title": "Baidu",
-  "cardSize": 4,
+  "cardSize": "2x2",
   "showTitle": false,
   "showDescription": true,
   "background": "#2a2a2a6b",
-  "openMethod": 3,
+  "openMethod": "modal",
   "textColor": "#FFFFFF",
   "remarks": "个人备注"
 }
@@ -358,7 +358,7 @@ Content-Type: application/json
       "onlyName": "test_baidu",
       "title": "Baidu",
       "url": "https://www.baidu.com",
-      "cardSize": 4,
+      "cardSize": "2x2",
       "showTitle": true
     },
     {
