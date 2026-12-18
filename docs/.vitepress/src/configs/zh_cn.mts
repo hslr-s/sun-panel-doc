@@ -72,7 +72,7 @@ function nav(): DefaultTheme.NavItem[] {
       link: '/zh_cn/micro_app_dev/'
     },
     { text: '常见问题', link: '/zh_cn/faq/faq.html' },
-    { text: 'OpenAPI', link: '/zh_cn/openapi/v1/' },
+    { text: 'OpenAPI <span class="VPBadge danger small">new</span>', link: '/zh_cn/openapi/v2/' },
     { text: '更新日志', 
       items: [
         { text: '正式版', link: '/zh_cn/update/update_log' },
@@ -110,8 +110,9 @@ function sidebarRoot(): DefaultTheme.SidebarItem[] {
         { text: '宝塔面板部署', link: '/zh_cn/deploy/baota' },
         { text: '1Panel部署', link: '/zh_cn/deploy/1panel' },
         { text: '编译运行', link: '/zh_cn/usage/compile' },
+        { text: 'MCP（AI 助手） <span class="VPBadge danger small">new</span>', link: '/zh_cn/usage/mcp' },
         { text: '重置密码', link: '/zh_cn/usage/reset_password' },
-        { text: '命令行导入分享包 <span class="VPBadge tip small">v2.0.3+</span>', link: '/zh_cn/usage/import_share_zip' },
+        { text: '命令行导入分享包 <span class="VPBadge danger small">new</span>', link: '/zh_cn/usage/import_share_zip' },
         { text: '公开访问（访客模式）', link: '/zh_cn/usage/public_visit' },
         { text: '自定义页脚', link: '/zh_cn/usage/custom_footer' },
         { text: '迁移、备份', link: '/zh_cn/usage/backup' },
@@ -239,6 +240,7 @@ function sidebarOpenapi(): DefaultTheme.SidebarItem[] {
       collapsed: false,
       items: [
         { text: '全局说明', link: '/zh_cn/openapi/v2/' },
+        { text: '生态应用引导', link: '/zh_cn/openapi/v2/ecosystem' },
         { text: '接口索引', link: '/zh_cn/openapi/v2/apis' },
         { text: '错误码说明', link: '/zh_cn/openapi/v2/error_code' },
         {

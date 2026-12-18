@@ -9,6 +9,33 @@ outline: [2,3]
 - The development version **has a development version note at the bottom**, please do not directly apply it in a public production environment.
 ::::
 
+## v2.0.3-beta.1 <Badge type="warning" text="DEV" /> {#v2.0.3-beta.1}
+
+#### New Features
+- **OpenAPI V2**
+  - [New] Added v2 card, group, gallery and version APIs with unified error responses, backup and rate limiting support
+  - [New] Gallery query, search and authorization APIs now use string enums; unified ID locating for card and group APIs
+  - [New] Support switching the v2 API address and improved the settings page
+- **Group Management**
+  - [New] Groups can be hidden by public/all mode; the hidden field is migrated to a dedicated database column
+- **Home**
+  - [New] Single-group mode supports swipe switching and fixes cross-group sort saving
+- **Security**
+  - [New] User passwords are stored with bcrypt, with automatic upgrade from legacy hashes
+  - [New] User and OpenAPI tokens are stored encrypted with a new digest index
+  - [New] Login sessions are persisted in the database and invalidate immediately after a password change
+- **CLI**: Added the `-import-share` command for importing share packages
+
+#### Fixes/Optimizations
+- [Fix] Completed server-side account and upload limits for non-PRO users and unified the rate-limiting library
+- [Fix] System monitor cache is now strongly typed; fixed a Redis deserialization assertion panic
+- [Fix] Corrected the group background field on import/export and improved filtering performance
+- [Fix] Fixed default size and swipe-to-switch issues caused by async loading of micro app window sizes
+- [Fix] Validate duplicate names only when the unique name is not empty
+- [Fix] Disallowed storing base64 image data in icon URLs
+- [Fix] Updated multilingual prompt text for the open-options popup
+- [Optimize] Periodically hard-clean soft-deleted data and remove legacy V1 tables
+
 ## v2.0.2-beta260912 <Badge type="warning" text="DEV" /> {#v2.0.2-beta260912}
 
 #### New Features

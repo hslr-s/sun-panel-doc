@@ -1,8 +1,11 @@
 ---
-outline: [2,3]
+title: Update Log (Stable)
+head:
+  - - meta
+    - http-equiv: refresh
+      content: "0;url=https://github.com/hslr-s/sun-panel/releases"
 ---
-::: tip
-Version numbers with 'beta' + 'date' are test versions. Please refer to the [beta instructions](./update_beta.md) for updates on test versions.
-:::
 
-> Please go [Github Releases](https://github.com/hslr-s/sun-panel/releases)
+# Update Log (Stable)
+
+You are being redirected to [GitHub Releases](https://github.com/hslr-s/sun-panel/releases).

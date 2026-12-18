@@ -37,7 +37,7 @@ function nav(): DefaultTheme.NavItem[] {
     { text: 'Deploy', link: '/usage/quick_deploy' },
     { text: 'Micro App Development <span class="VPBadge danger small">new</span>', link: '/micro_app_dev/' },
     { text: 'FAQ', link: '/faq/faq.html' },
-    { text: 'OpenAPI', link: '/openapi/v1/' },
+    { text: 'OpenAPI <span class="VPBadge danger small">new</span>', link: '/openapi/v2/' },
     { text: 'Release Notes', link: 'https://github.com/hslr-s/sun-panel/releases' },
     {
       text: '<span style="background-image: linear-gradient(to right,#ee0979,#ff6a00);-webkit-text-fill-color: transparent;-webkit-background-clip: text;background-clip: text;font-weight:800;">PRO</span>',
@@ -70,11 +70,12 @@ function sidebarRoot(): DefaultTheme.SidebarItem[] {
         { text: '1Panel Deploy', link: '/deploy/1panel' },
         { text: 'Browser Extension', link: '/browser_extension' },
         { text: 'Compile and Run', link: '/usage/compile' },
+        { text: 'MCP (AI Assistant) <span class="VPBadge danger small">new</span>', link: '/usage/mcp' },
         { text: 'Reset Password', link: '/usage/reset_password' },
-        { text: 'Import Share via CLI <span class="VPBadge tip small">v2.0.3+</span>', link: '/usage/import_share_zip' },
+        { text: 'Import Share via CLI <span class="VPBadge danger small">new</span>', link: '/usage/import_share_zip' },
         { text: 'Public visit (visitor mode)', link: '/usage/public_visit' },
         { text: 'Custom footer', link: '/usage/custom_footer' },
-        { text: 'Migration, backup', link: '/zh_cn/usage/backup' },
+        { text: 'Migration, backup', link: '/usage/backup' },
       ]
     },
 
@@ -83,9 +84,8 @@ function sidebarRoot(): DefaultTheme.SidebarItem[] {
       collapsed: false,
       items: [
         { text: 'Update instructions', link: '/update/update' },
-        { text: 'Release Notes', link: 'https://github.com/hslr-s/sun-panel/releases' },
-        // { text: 'Beta Update Tutorial', link: '/update/update_beta' },
-        // { text: '更新日志-BETA版', link: '/zh_cn/update/update_log_beta' },// 英文版本直接只想github
+        { text: 'Release Notes (Stable)', link: '/update/update_log' },
+        { text: 'Release Notes (Beta)', link: '/update/update_log_beta' },
       ]
     },
 
@@ -192,6 +192,26 @@ function sidebarMicroAppDev(): DefaultTheme.SidebarItem[] {
 function sidebarOpenapi(): DefaultTheme.SidebarItem[] {
   // return []
   return [
+    {
+      text: 'OpenAPI v2',
+      collapsed: false,
+      items: [
+        { text: 'Overview', link: '/openapi/v2/' },
+        { text: 'Ecosystem guide', link: '/openapi/v2/ecosystem' },
+        { text: 'Endpoint index', link: '/openapi/v2/apis' },
+        { text: 'Error code reference', link: '/openapi/v2/error_code' },
+        {
+          text: 'Endpoints',
+          items: [
+            { text: 'Icon cards', link: '/openapi/v2/apis_item_card' },
+            { text: 'Icon card groups', link: '/openapi/v2/apis_item_card_group' },
+            { text: 'Search engines', link: '/openapi/v2/apis_search_engine' },
+            { text: 'Gallery', link: '/openapi/v2/apis_gallery' },
+            { text: 'Other', link: '/openapi/v2/other' },
+          ]
+        },
+      ]
+    },
     {
       text: 'OpenAPI v1',
       collapsed: false,
