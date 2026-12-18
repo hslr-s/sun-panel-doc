@@ -8,9 +8,9 @@
 1. **面板地址**：如 `https://panel.example.com`
 2. **token**：Sun-Panel `设置` → `OpenAPI` 里获取（OpenAPI V1 地址 不适用）
 
-## 配置（二选一）
+## 配置
 
-### 方法一：让 AI 自己配（最简单）
+<!-- ### 方法一：让 AI 自己配（最简单） -->
 
 把地址和 token 换成你自己的，直接发给 AI：
 

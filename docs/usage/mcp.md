@@ -8,9 +8,9 @@
 1. **Panel address**: e.g. `https://panel.example.com`
 2. **V2 token**: get it in Sun-Panel under `Settings` → `OpenAPI` (V1 will not work)
 
-## Configure (choose one)
+## Configure
 
-### Method 1: Let AI configure itself (easiest)
+<!-- ### Method 1: Let AI configure itself (easiest) -->
 
 Replace the address and token with your own, then send this directly to the AI:
 
