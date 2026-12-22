@@ -42,6 +42,9 @@ docker版本从v1.3.0及之前升级到最新版本前请务必先阅读[更新�
 #### 修复/优化
 - **数据库**：修复 MySQL 环境下迁移后无法启动的问题（感谢：@q群`小虎`,[475](https://github.com/hslr-s/sun-panel/issues/475)）
 
+#### 其他
+- **MCP**： 更新 v1.0.3
+
 ## v2.0.3-beta.1 <Badge type="warning" text="beta" /> {#v2.0.3-beta.1}
 
 #### 新增
