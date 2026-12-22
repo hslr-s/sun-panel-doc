@@ -34,6 +34,14 @@ docker版本从v1.3.0及之前升级到最新版本前请务必先阅读[更新�
 如果更新后出现任何异常请尝试强制刷新页面（Ctrl+Shift+R），如果无法解决可以尝试清除浏览器缓存（ctrl+shift+del）
 :::
 
+## v2.0.3-beta.2 <Badge type="warning" text="beta" /> <Badge type="tip" text="2026-12-22" /> {#v2.0.3-beta.2}
+
+#### 新增
+- **OpenAPI V2**：创建、更新和批量更新卡片支持指定 `sort` 排序值，卡片详情返回当前排序值 [详见文档](/zh_cn/openapi/v2/)
+
+#### 修复/优化
+- **数据库**：修复 MySQL 环境下迁移后无法启动的问题（感谢：@q群`小虎`,[475](https://github.com/hslr-s/sun-panel/issues/475)）
+
 ## v2.0.3-beta.1 <Badge type="warning" text="beta" /> {#v2.0.3-beta.1}
 
 #### 新增
