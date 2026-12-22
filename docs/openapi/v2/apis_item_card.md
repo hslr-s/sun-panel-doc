@@ -90,6 +90,7 @@ Parameter | Example | Type | Description
 `textColor` | `""` | String | Text color; an empty string means the color is chosen automatically
 `customUrls` | `[]` | Array | List of custom URLs, see [Custom URLs customUrls](#custom-urls) for the element structure
 `remarks` | `""` | String | Remarks, returned in OpenAPI responses
+`sort` | `0` | Int | Card sort order; lower values appear first. If omitted on create, the card is placed at the end; if omitted on update, the existing value is preserved
 
 > Value constraints:
 > - Boolean fields (`showTitle`, `showDescription`, `icon.svgShrink`) must be JSON booleans `true` / `false`; `0` / `1` or strings are not accepted.
@@ -151,7 +152,8 @@ Request-Id: 01J8Z9K2M3N4P5Q6R7S8T9V0W1
   "customUrls": [],
   "remarks": "个人备注",
   "itemCardGroupId": 40,
-  "itemCardGroupOnlyName": "neizhi-app"
+  "itemCardGroupOnlyName": "neizhi-app",
+  "sort": 3
 }
 ```
 
@@ -213,6 +215,7 @@ Parameter | Example | Required | Description
 `customUrls` | - | No | List of custom URLs
 `remarks` | - | No | Remarks
 `itemCardGroupId` | `100` | No | Group ID
+`sort` | `0` | No | Sort order; lower values appear first. If omitted, the card is placed at the end
 
 ::: details Request example
 
@@ -237,7 +240,8 @@ Parameter | Example | Required | Description
     { "name": "备用地址", "url": "https://www.baidu.com/app" }
   ],
   "remarks": "个人备注",
-  "itemCardGroupId": 100
+  "itemCardGroupId": 100,
+  "sort": 3
 }
 ```
 
@@ -298,7 +302,8 @@ Other fields | - | No | Same as the [Create card](#create-card) request body, ex
   "background": "#2a2a2a6b",
   "openMethod": "modal",
   "textColor": "#FFFFFF",
-  "remarks": "个人备注"
+  "remarks": "个人备注",
+  "sort": 3
 }
 ```
 
@@ -359,7 +364,8 @@ Each item must provide exactly one of `id` or `onlyName`: providing both makes t
       "title": "Baidu",
       "url": "https://www.baidu.com",
       "cardSize": "2x2",
-      "showTitle": true
+      "showTitle": true,
+      "sort": 5
     },
     {
       "id": 124,

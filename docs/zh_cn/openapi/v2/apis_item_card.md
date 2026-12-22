@@ -90,6 +90,7 @@ outline: [1,2]
 `textColor` | `""` | String | 文字颜色，空字符串表示自动取色
 `customUrls` | `[]` | Array | 自定义地址列表，元素结构见 [自定义地址 customUrls](#custom-urls)
 `remarks` | `""` | String | 备注信息，OpenAPI 响应中返回
+`sort` | `0` | Int | 卡片排序值，数值越小越靠前；创建时不传默认排到末尾，更新时不传保持原值
 
 > 取值约束：
 > - 布尔字段（`showTitle`、`showDescription`、`icon.svgShrink`）必须是 JSON 布尔值 `true` / `false`，不接受 `0` / `1` 或字符串。
@@ -151,7 +152,8 @@ Request-Id: 01J8Z9K2M3N4P5Q6R7S8T9V0W1
   "customUrls": [],
   "remarks": "个人备注",
   "itemCardGroupId": 40,
-  "itemCardGroupOnlyName": "neizhi-app"
+  "itemCardGroupOnlyName": "neizhi-app",
+  "sort": 3
 }
 ```
 
@@ -213,6 +215,7 @@ Content-Type: application/json
 `customUrls` | - | 否 | 自定义地址列表
 `remarks` | - | 否 | 备注信息
 `itemCardGroupId` | `100` | 否 | 分组 ID
+`sort` | `0` | 否 | 排序值，数值越小越靠前；不传默认排到末尾
 
 ::: details 请求示例
 
@@ -237,7 +240,8 @@ Content-Type: application/json
     { "name": "备用地址", "url": "https://www.baidu.com/app" }
   ],
   "remarks": "个人备注",
-  "itemCardGroupId": 100
+  "itemCardGroupId": 100,
+  "sort": 3
 }
 ```
 
@@ -298,7 +302,8 @@ Content-Type: application/json
   "background": "#2a2a2a6b",
   "openMethod": "modal",
   "textColor": "#FFFFFF",
-  "remarks": "个人备注"
+  "remarks": "个人备注",
+  "sort": 3
 }
 ```
 
@@ -359,7 +364,8 @@ Content-Type: application/json
       "title": "Baidu",
       "url": "https://www.baidu.com",
       "cardSize": "2x2",
-      "showTitle": true
+      "showTitle": true,
+      "sort": 5
     },
     {
       "id": 124,
