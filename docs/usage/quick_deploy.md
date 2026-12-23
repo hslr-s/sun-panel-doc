@@ -22,6 +22,7 @@ New in `v2.0.3+`:
 | Parameter | Description |
 |---|---|
 | -import-share | Import groups and cards from a share config zip into the first administrator account. See [Import Share via CLI](./import_share_zip) |
+| -v | Print the current server version (e.g. `2.0.3-beta.2`) and exit without initializing config or database, for the desktop shell to read the version. This is `./sun-panel -v`, unrelated to `docker run -v` volume mounting |
 
 :::
 
