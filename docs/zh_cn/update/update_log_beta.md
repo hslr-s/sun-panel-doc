@@ -34,6 +34,15 @@ docker版本从v1.3.0及之前升级到最新版本前请务必先阅读[更新�
 如果更新后出现任何异常请尝试强制刷新页面（Ctrl+Shift+R），如果无法解决可以尝试清除浏览器缓存（ctrl+shift+del）
 :::
 
+## v2.0.3-beta.3 <Badge type="warning" text="beta" /> <Badge type="tip" text="2026-12-24" /> {#v2.0.3-beta.3}
+
+#### 新增
+- **命令行**：新增 `-v` 参数，仅输出当前版本号后退出（供桌面端壳读取版本）
+- **桌面版**：`beta` 服务套壳桌面版可执行文件（Windows,Mac,linux），可视化配置和启动服务和自启设定 ，[去下载](https://github.com/hslr-s/sun-panel/releases/tag/v2.0.3-beta.3)
+
+#### 修复/优化
+- **数据库**：修复数据驱动为 MySQL 时 部分卡片无法正常加载的问题
+
 ## v2.0.3-beta.2 <Badge type="warning" text="beta" /> <Badge type="tip" text="2026-12-22" /> {#v2.0.3-beta.2}
 
 #### 新增
