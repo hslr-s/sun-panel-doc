@@ -93,6 +93,14 @@ PWA uses the Cache API to store resources, and these caches may need to be clear
 
 :::
 
+## Troubleshooting V1 to V2 Upgrades {#v1_to_v2_upgrade_troubleshooting}
+
+If you encounter a blank screen or missing icons after upgrading from V1 to V2, follow these steps:
+
+1. **Check for browser cache issues.** Open the `About` page and compare the backend version (the main version number) with the frontend version displayed at the bottom of the page. Make sure they match exactly. If they do not, try clearing your browser cache and refreshing the page.
+2. **Reset the Content area settings.** If the frontend and backend versions match but the icons are still missing, open `Personalization`, find the `Content area` card, and click `Reset` at the bottom of that card.
+3. **Roll back to V1.** If the issue persists after the steps above, follow the instructions in [V2 Rollback to V1](#v2_rollback_v1).
+
 ## V2 Rollback to V1 {#v2_rollback_v1}
 
 Directly changing the image version or replacing the binary to roll back to V1 is not supported. When upgrading from V1 to V2, the system auto-exports a V1-compatible backup package (`Sun-Panel_backup_v1_*`):
