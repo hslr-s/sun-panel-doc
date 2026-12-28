@@ -99,7 +99,8 @@ If you encounter a blank screen or missing icons after upgrading from V1 to V2, 
 
 1. **Check for browser cache issues.** Open the `About` page and compare the backend version (the main version number) with the frontend version displayed at the bottom of the page. Make sure they match exactly. If they do not, try clearing your browser cache and refreshing the page.
 2. **Reset the Content area settings.** If the frontend and backend versions match but the icons are still missing, open `Personalization`, find the `Content area` card, and click `Reset` at the bottom of that card.
-3. **Roll back to V1.** If the issue persists after the steps above, follow the instructions in [V2 Rollback to V1](#v2_rollback_v1).
+3. **Clear custom global JS and CSS code.** If you use [custom CSS and JS](../advanced/custom_js_css.md), back up and clear your custom global code, then hard-refresh the browser page (Windows/Linux: Ctrl + F5; macOS: Command + Shift + R).
+4. **Roll back to V1.** If the issue persists after the steps above, follow the instructions in [V2 Rollback to V1](#v2_rollback_v1).
 
 ## V2 Rollback to V1 {#v2_rollback_v1}
 
